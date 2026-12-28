@@ -35,19 +35,14 @@ a{color:inherit;text-underline-offset:4px}
 .in{max-width:1320px;margin-inline:auto}
 p,li{text-wrap:pretty}
 #experience{border-top:1px solid var(--line)}footer{background:#21161a}
-.top{padding-block:14px clamp(40px,5vw,64px)}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 40px}
+.top{padding-block:58px clamp(40px,5vw,64px)}
+.bar{position:fixed;inset:0 0 auto;z-index:3;height:52px;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,18px,(100vw - 1320px)/2)}
+.bar nav{flex-wrap:nowrap;height:100%}.bar a{border-block:3px solid transparent}.bar a[aria-current]{border-bottom-color:var(--hot)}
+section,footer{scroll-margin-top:51px}#education{scroll-margin-top:96px}.bar a:hover,.jump a:hover{text-decoration:none;color:var(--hot)}
 .wave{display:block;width:100vw;height:clamp(220px,38svh,400px);margin:clamp(8px,2vw,24px) calc(50% - 50vw) clamp(20px,3vw,40px)}
 .hello{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,2.4vw,32px) clamp(32px,6vw,96px);align-items:end}
 .hello h1{grid-column:1/-1;font-size:clamp(39px,7.9vw,118px);font-weight:400;line-height:1.02;letter-spacing:-.05em;word-spacing:.05em}
-.hello h1 span{white-space:nowrap}.hello p{max-width:62ch;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#d9d0d0}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}.acts a{display:inline-flex;align-items:center;min-height:50px;font-weight:500;text-decoration:none}
-.acts .pill{padding:0 28px;border-radius:99px;background:#f0557a;color:#120c0e;font-weight:600;transition:transform .16s var(--ease-out)}.acts .pill:active{transform:scale(.97)}
-.acts a+a{color:#b3a5a8}.acts a:hover{text-decoration:underline}
-.menu{margin-top:clamp(28px,4vw,48px);border-bottom:1px solid #3a2a2f}
-.menu a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 32px;padding:clamp(18px,2.2vw,30px) 0;border-top:1px solid #3a2a2f;text-decoration:none}
-.menu b{font-size:clamp(24px,3vw,42px);line-height:1.2;font-weight:500;letter-spacing:-.035em;transition:color .16s ease}.menu span{font-size:clamp(16px,1.5vw,20px);color:#b3a5a8}
-.menu a:hover b,.menu a:focus-visible b{color:#f0557a}
+.hello h1 span{white-space:nowrap}.hello p{grid-column:1/-1;max-width:62ch;font-size:clamp(17px,1.7vw,22px);line-height:1.55;color:#d9d0d0}
 .ask,.asks button{transition:transform .16s var(--ease-out)}.ask:active,.asks button:active{transform:scale(.97)}
 nav{display:flex;flex-wrap:wrap;gap:0 clamp(12px,3vw,28px);}
 nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline}
@@ -57,10 +52,10 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;tex
 .rows>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 40px;padding:28px 0;border-top:1px solid #6b4f58}
 .soft{color:var(--soft)}
 .intro{padding-bottom:clamp(32px,4vw,56px)}.intro p{font-size:clamp(17px,1.5vw,20px);color:#b3a5a8;margin-top:14px}
-.jump{display:block;margin:0;position:sticky;top:0;z-index:2;background:#120c0e;color:#f6f2ec;border-block:1px solid #3a2a2f;padding-inline:max(5vw,18px)}
-.jump .in{display:flex;align-items:center;gap:0 clamp(14px,3vw,32px)}.jump b{margin-right:auto;font-weight:600}
-.jump a{min-height:52px;white-space:nowrap;border-block:3px solid transparent}.jump a[aria-current]{border-bottom-color:#f0557a}
-.panel{scroll-margin-top:52px}.top,#contact{padding-inline:max(5vw,18px,(100vw - 1320px)/2)}
+.jump{display:block;margin:0;position:fixed;inset:52px 0 auto;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s;z-index:2;background:#120c0e;color:#f6f2ec;border-bottom:1px solid #3a2a2f;padding-inline:max(5vw,18px)}
+.jump .in{display:flex;align-items:center;gap:0 clamp(14px,3vw,32px)}.jump.stuck{opacity:1;visibility:visible}
+.jump a{min-height:46px;white-space:nowrap;border-block:3px solid transparent}.jump a[aria-current]{border-bottom-color:#f0557a}
+.panel{scroll-margin-top:97px}.top,#contact{padding-inline:max(5vw,18px,(100vw - 1320px)/2)}
 .panel{display:grid;align-items:center;min-height:min(86vh,780px)}
 .panel .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
 .panel h3{font-size:clamp(44px,6.4vw,80px);font-weight:500;line-height:1;letter-spacing:-.035em;text-wrap:balance}
@@ -73,7 +68,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;tex
 .board div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,.5vw,6px)}
 .board span{aspect-ratio:5/7;display:grid;place-items:center;border-radius:6px;background:linear-gradient(#3b2a30 49.2%,#0b0708 49.2% 50.8%,#2f2126 50.8%);font:700 clamp(24px,3.7vw,46px)/1 "JetBrains Mono",ui-monospace,monospace}
 .board div:nth-child(2) span{color:var(--hot)}
-.own{background:#21161a;scroll-margin-top:52px}.own .in{max-width:1320px}
+.own{background:#21161a;scroll-margin-top:97px}.own .in{max-width:1320px}
 .own h3{font-size:clamp(44px,11.6vw,176px);font-weight:500;line-height:.92;letter-spacing:-.05em;margin-left:-.05em}
 .say{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,6vw,96px);margin-top:clamp(28px,4vw,56px)}
 .say .big{font-size:clamp(21px,2.3vw,29px);line-height:1.3;font-weight:500;text-wrap:balance}
@@ -83,7 +78,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;tex
 .wall{display:flex;flex-wrap:wrap;gap:0 .42em;margin-top:18px;font-size:clamp(25px,4.1vw,60px);line-height:1.16;letter-spacing:-.03em;font-weight:500}
 .wall li{color:#8d7d82;transition:color .35s}.wall .on{color:var(--hot)}
 .own .ask{margin-top:clamp(28px,4vw,52px)}
-.port{scroll-margin-top:52px;padding-block:clamp(48px,7vw,96px)}
+.port{scroll-margin-top:97px;padding-block:clamp(48px,7vw,96px)}
 .wide{max-width:1320px;margin-inline:auto;width:calc(100% - 2*max(5vw,18px))}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,6vw,96px);align-items:end}
 .port h3{font-size:clamp(52px,9.4vw,144px);font-weight:500;line-height:.92;letter-spacing:-.05em}
@@ -109,7 +104,8 @@ footer p{font-size:clamp(19px,2.2vw,27px);line-height:1.42;margin-top:clamp(18px
 .reach{margin-top:clamp(48px,7vw,104px);border-bottom:1px solid #3a2a2f}
 .reach div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 40px;align-items:center;padding:clamp(16px,2vw,26px) 0;border-top:1px solid #3a2a2f}
 .reach dt{display:flex;align-items:center;gap:14px;font-size:clamp(17px,1.6vw,21px);font-weight:600;color:inherit}.reach svg{width:clamp(26px,2.6vw,36px);height:auto;flex-shrink:0}.reach a{display:inline-block;padding:6px 0;font-size:clamp(19px,3vw,42px);line-height:1.2;letter-spacing:-.025em;font-weight:500;text-decoration-thickness:1px;text-underline-offset:.2em;overflow-wrap:anywhere}.reach a:hover{text-decoration-thickness:3px}
-@media(max-width:760px){.menu a{display:grid}.facts div:last-child{grid-column:1/-1}.jump .in{flex-wrap:wrap;justify-content:space-between}.jump b{width:100%;font-size:14px;padding-top:8px;margin-bottom:-6px}.jump a{min-height:46px}.panel,.own,.port{scroll-margin-top:72px}.panel{min-height:0}.board span{font-size:7.4vw}.head,.foot{grid-template-columns:minmax(0,1fr)}.foot .place{order:0}.say{grid-template-columns:minmax(0,1fr)}.own h3{letter-spacing:-.04em}.asks{display:grid;justify-items:start}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.reach div{grid-template-columns:minmax(0,1fr)}.rows>li,.duo,.panel .in,.hello{grid-template-columns:minmax(0,1fr)}body{font-size:16px}}
+@media(max-width:760px){.facts div:last-child{grid-column:1/-1}.jump .in{flex-wrap:wrap;justify-content:space-between}.jump a{min-height:46px}.panel,.own,.port{scroll-margin-top:97px}.panel{min-height:0}.board span{font-size:7.4vw}.head,.foot{grid-template-columns:minmax(0,1fr)}.foot .place{order:0}.say{grid-template-columns:minmax(0,1fr)}.own h3{letter-spacing:-.04em}.asks{display:grid;justify-items:start}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.reach div{grid-template-columns:minmax(0,1fr)}.rows>li,.duo,.panel .in,.hello{grid-template-columns:minmax(0,1fr)}body{font-size:16px}}
+@media(max-width:350px){.bar nav{gap:9px;font-size:15px}.jump a{font-size:15px}.name,.hello h1{font-size:34px}}
 </style>
 </head>
 <body>
@@ -117,8 +113,7 @@ footer p{font-size:clamp(19px,2.2vw,27px);line-height:1.42;margin-top:clamp(18px
   <div class="bar"><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div>
   <canvas class="wave" id="wave" aria-hidden="true"></canvas>
   <div class="hello"><h1>Jorge <span>Mendez-Benegassi</span></h1>
-  <p>I’m an engineer who loves AI and enjoys turning ideas into demos and prototypes that could be genuinely useful. That’s how my personal projects started. By day, I work as a data consultant.</p>
-  <div class="acts"><a class="pill" href="#projects">See my projects</a><a href="#experience">My experience</a></div></div>
+  <p>I’m an engineer who loves AI and enjoys turning ideas into demos and prototypes that could be genuinely useful. That’s how my personal projects started. By day, I work as a data consultant.</p></div>
   <dl class="facts">
     <div><dt>Based in</dt><dd>Chicago</dd></div>
     <div><dt>Currently at</dt><dd>SDG Group USA</dd></div>
@@ -128,10 +123,9 @@ footer p{font-size:clamp(19px,2.2vw,27px);line-height:1.42;margin-top:clamp(18px
 
 <main>
 <section id="projects">
-  <div class="band intro"><div class="in"><h2>Personal projects</h2><p>Three everyday problems, three products I’m building on my own time.</p>
-    <ul class="menu"><li><a href="#crewtrade"><b>CrewTrade</b><span>Trip swaps for airline pilots</span></a></li><li><a href="#everything-i-own"><b>Everything I Own</b><span>Remembers your belongings for you</span></a></li><li><a href="#portes"><b>Portes</b><span>Gets anything across Madrid</span></a></li></ul></div></div>
+  <div class="band intro"><div class="in"><h2>Personal projects</h2><p>Three everyday problems, three products I’m building on my own time.</p></div></div>
 
-  <nav class="jump" aria-label="Personal projects"><div class="in"><b>Personal projects</b><a href="#crewtrade">CrewTrade</a><a href="#everything-i-own">Everything I Own</a><a href="#portes">Portes</a></div></nav>
+  <nav class="jump" aria-label="Personal projects"><div class="in"><a href="#crewtrade">CrewTrade</a><a href="#everything-i-own">Everything I Own</a><a href="#portes">Portes</a></div></nav>
 
   <article class="band panel crew" id="crewtrade"><div class="in">
     <div>
@@ -239,7 +233,10 @@ if(!calm)new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isInter
 
 // Mark the project on screen in the sticky bar.
 const links=[...document.querySelectorAll('.jump a')];
-const mark=()=>{let on=null;links.forEach(a=>{const q=document.querySelector(a.getAttribute('href')).getBoundingClientRect();if(q.top<=innerHeight*.4&&q.bottom>innerHeight*.4)on=a});links.forEach(a=>a===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const bar=document.querySelector('.jump'),menu=[...document.querySelectorAll('.bar a')];
+const mark=()=>{let on=null;bar.classList.toggle('stuck',$('crewtrade').getBoundingClientRect().top<=99&&$('portes').getBoundingClientRect().bottom>99);
+  let here=null;menu.forEach(a=>{if(document.querySelector(a.getAttribute('href')).getBoundingClientRect().top<=innerHeight*.4)here=a});if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-2)here=menu.at(-1);menu.forEach(a=>a===here?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ links.forEach(a=>{const q=document.querySelector(a.getAttribute('href')).getBoundingClientRect();if(q.top<=innerHeight*.4&&q.bottom>innerHeight*.4)on=a});links.forEach(a=>a===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 addEventListener('scroll',mark,{passive:true});mark();
 
 const boards=[['BOSTON','TOKYO','MADRID'],['CHICAGO','LISBON','LIMA'],['ROME','NAIROBI','OSLO']],AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';let b=0;
