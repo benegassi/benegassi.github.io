@@ -78,11 +78,12 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;tex
 .port .big{font-size:clamp(21px,2.5vw,32px);line-height:1.32;font-weight:500;text-wrap:balance}
 .place{font-size:clamp(34px,5vw,72px);line-height:1;letter-spacing:-.035em;font-weight:500}
 .wide.place{margin-top:clamp(56px,9vw,136px)}
-.road{position:relative;height:clamp(52px,5.4vw,76px);margin-block:clamp(14px,1.6vw,24px);--p:.5}
+.roads{display:grid;gap:clamp(10px,1.1vw,16px);margin-block:clamp(18px,2vw,30px)}
+.road{--u:calc(var(--h)*clamp(46px,5vw,70px));position:relative;height:var(--u)}
 .road::before,.road i{content:"";position:absolute;top:calc(50% - 4px);height:8px;left:0}
 .road::before{width:100%;background:repeating-linear-gradient(90deg,#17211f 0 26px,transparent 26px 46px)}
 .road i{width:calc(var(--p)*100%);background:#17211f}
-.road b{position:absolute;inset-block:0;left:calc(var(--p)*100%);transform:translateX(calc(var(--p)*-100%));display:grid;place-items:center;padding:0 clamp(18px,2.4vw,34px);background:#17211f;color:#ffcf24;border-radius:6px;font-size:clamp(20px,2.3vw,32px);font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.road b{position:absolute;inset-block:0;left:calc(var(--p)*100%);transform:translateX(calc(var(--p)*-100%));display:grid;place-items:center;padding:0 calc(var(--u)*.42);background:#17211f;color:#ffcf24;border-radius:6px;font-size:calc(var(--u)*.46);font-weight:500;letter-spacing:-.02em;white-space:nowrap}
 .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px clamp(32px,6vw,96px);align-items:start}
 .foot .place{order:2;text-align:right}.foot div p{max-width:54ch}.port .state{font-size:15px;font-weight:600;margin-top:20px}
 .rows li li{padding:10px 0;border-top:1px solid var(--line)}.rows li li:first-child{border:0;padding-top:0}
@@ -137,12 +138,16 @@ footer p{margin-top:14px;font-size:19px;max-width:54ch}
   </div></article>
 
   <article class="port" id="portes">
-    <div class="wide head"><h3>Portes</h3><p class="big">One armchair is too small for a moving company and too big for a courier.</p></div>
+    <div class="wide head"><h3>Portes</h3><p class="big">A set of keys, an armchair, a motorbike. If it has to get across Madrid, Portes finds someone to take it.</p></div>
     <p class="wide place" aria-hidden="true">Chamberí</p>
-    <div class="road" id="road" aria-hidden="true"><i></i><b>One armchair</b></div>
+    <div class="roads" id="roads" aria-hidden="true">
+      <div class="road" style="--h:.62;--p:.74"><i></i><b>Keys</b></div>
+      <div class="road" style="--h:1;--p:.46"><i></i><b>Armchair</b></div>
+      <div class="road" style="--h:1.5;--p:.2"><i></i><b>Motorbike</b></div>
+    </div>
     <div class="wide foot">
       <p class="place" aria-hidden="true">Lavapiés</p>
-      <div><p>Portes is a marketplace for exactly that gap. People in Madrid post what they need moved, and verified professional drivers offer to take it. The aim is to make moving one piece of furniture as easy as ordering a ride.</p>
+      <div><p>People post what they need moved, whatever the size, and verified professional drivers offer to take it. The aim is to make sending anything across the city as easy as ordering a ride.</p>
       <p class="state">In development</p>
       <a class="ask" href="#contact">Ask me about Portes</a></div>
     </div>
@@ -223,9 +228,10 @@ const answer=i=>{asks.forEach((_,j)=>$('ask'+j).setAttribute('aria-pressed',Stri
   [...$('wall').children].forEach((li,j)=>li.classList.toggle('on',things[names[j]].includes(asks[i][1])))};
 asks.forEach((_,i)=>$('ask'+i).onclick=()=>answer(i));answer(0);
 
-// Portes: the armchair travels as you scroll.
-const road=$('road');
-const drive=()=>{const y=road.getBoundingClientRect().top/innerHeight;road.style.setProperty('--p',Math.min(1,Math.max(0,(.92-y)/.72)).toFixed(4))};
+// Portes: deliveries travel as you scroll, the smallest one fastest.
+const roads=$('roads'),pace=[1.5,1.2,1];
+const drive=()=>{const p=(.95-roads.getBoundingClientRect().top/innerHeight)/.8;
+  [...roads.children].forEach((el,i)=>el.style.setProperty('--p',Math.min(1,Math.max(0,p*pace[i])).toFixed(4)))};
 if(!calm){addEventListener('scroll',drive,{passive:true});addEventListener('resize',drive);drive()}
 }
 </script>
