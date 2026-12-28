@@ -18,14 +18,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10141c);--ink:light-dark(#12161f,#eef1f6);--soft:light-dark(#525b69,#a7b0bf);--line:light-dark(#d5d9e0,#2c3442);--ease-out:cubic-bezier(.23,1,.32,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2{font-weight:500;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(40px,7vw,76px)}h2{font-size:clamp(30px,3.6vw,40px)}
@@ -35,22 +35,32 @@ a{color:inherit;text-underline-offset:4px}
 .band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
 .in{max-width:1320px;margin-inline:auto}
 p,li{text-wrap:pretty}
-.top,footer{background:#6a1531;color:#ffe9e4}
-.top{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:min(100svh,900px);padding-block:14px 36px}
-.name{font-size:clamp(40px,11.5vw,176px);line-height:.94;letter-spacing:-.05em;margin-left:-.04em;text-wrap:wrap}.name span{display:block}
-.top p{font-size:clamp(19px,2.2vw,27px);line-height:1.42;max-width:56ch;margin-top:clamp(24px,3vw,40px)}
+.top,.intro,footer{background:#120c0e;color:#f6f2ec}
+.top{padding-block:14px clamp(40px,5vw,64px)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 40px}
+.wave{display:block;width:100vw;height:clamp(220px,38svh,400px);margin:clamp(8px,2vw,24px) calc(50% - 50vw) clamp(20px,3vw,40px)}
+.hello{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,2.4vw,32px) clamp(32px,6vw,96px);align-items:end}
+.hello h1{grid-column:1/-1;font-size:clamp(39px,7.9vw,118px);font-weight:400;line-height:1.02;letter-spacing:-.05em;word-spacing:.05em}
+.hello h1 span{white-space:nowrap}.hello p{max-width:62ch;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#d9d0d0}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}.acts a{display:inline-flex;align-items:center;min-height:50px;font-weight:500;text-decoration:none}
+.acts .pill{padding:0 28px;border-radius:99px;background:#f0557a;color:#120c0e;font-weight:600;transition:transform .16s var(--ease-out)}.acts .pill:active{transform:scale(.97)}
+.acts a+a{color:#b3a5a8}.acts a:hover{text-decoration:underline}
+.menu{margin-top:clamp(28px,4vw,48px);border-bottom:1px solid #3a2a2f}
+.menu a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 32px;padding:clamp(18px,2.2vw,30px) 0;border-top:1px solid #3a2a2f;text-decoration:none}
+.menu b{font-size:clamp(24px,3vw,42px);line-height:1.2;font-weight:500;letter-spacing:-.035em;transition:color .16s ease}.menu span{font-size:clamp(16px,1.5vw,20px);color:#b3a5a8}
+.menu a:hover b,.menu a:focus-visible b{color:#f0557a}
 .ask,.asks button{transition:transform .16s var(--ease-out)}.ask:active,.asks button:active{transform:scale(.97)}
 nav{display:flex;flex-wrap:wrap;gap:0 clamp(12px,3vw,28px);}
 nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;padding-top:20px;border-top:1px solid #ffe9e473}
-.facts dt{font-size:15px;color:#f3bfc4}.facts dd{font-size:clamp(17px,1.6vw,21px);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin-top:clamp(40px,5vw,72px);padding-top:20px;border-top:1px solid #3a2a2f}
+.facts dt{font-size:15px;color:#b3a5a8}.facts dd{font-size:clamp(17px,1.6vw,21px);font-weight:600}
 .rows{margin-top:36px}
 .rows>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 40px;padding:28px 0;border-top:1px solid var(--ink)}
 .soft{color:var(--soft)}
-.intro{padding-bottom:clamp(32px,4vw,56px)}.intro p{font-size:clamp(19px,2.2vw,23px);color:var(--soft);margin-top:14px}
-.jump{display:block;margin:0;position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--line);padding-inline:max(5vw,18px)}
+.intro{padding-bottom:clamp(32px,4vw,56px)}.intro p{font-size:clamp(17px,1.5vw,20px);color:#b3a5a8;margin-top:14px}
+.jump{display:block;margin:0;position:sticky;top:0;z-index:2;background:#120c0e;color:#f6f2ec;border-block:1px solid #3a2a2f;padding-inline:max(5vw,18px)}
 .jump .in{display:flex;align-items:center;gap:0 clamp(14px,3vw,32px)}.jump b{margin-right:auto;font-weight:600}
-.jump a{min-height:52px;white-space:nowrap;border-block:3px solid transparent}.jump a[aria-current]{border-bottom-color:var(--ink)}
+.jump a{min-height:52px;white-space:nowrap;border-block:3px solid transparent}.jump a[aria-current]{border-bottom-color:#f0557a}
 .panel{scroll-margin-top:52px}.top,#contact{padding-inline:max(5vw,18px,(100vw - 1320px)/2)}
 .panel{display:grid;align-items:center;min-height:min(86vh,780px)}
 .panel .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
@@ -69,7 +79,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;tex
 .say{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,6vw,96px);margin-top:clamp(28px,4vw,56px)}
 .say .big{font-size:clamp(21px,2.3vw,29px);line-height:1.3;font-weight:500;text-wrap:balance}
 .asks{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:clamp(40px,6vw,88px)}
-.asks button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 18px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.asks button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 18px Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
 .asks button:hover{text-decoration-thickness:2px}.asks button[aria-pressed=true]{color:#ffd166;text-decoration-thickness:3px}
 .wall{display:flex;flex-wrap:wrap;gap:0 .42em;margin-top:18px;font-size:clamp(25px,4.1vw,60px);line-height:1.16;letter-spacing:-.03em;font-weight:500}
 .wall li{color:#f3f7ee94;transition:color .35s}.wall .on{color:#ffd166}
@@ -98,17 +108,19 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;tex
 .list{margin-top:20px}.list li{padding:16px 0;border-top:1px solid var(--line)}
 footer h2{font-size:clamp(40px,8vw,124px);line-height:.98;letter-spacing:-.045em}
 footer p{font-size:clamp(19px,2.2vw,27px);line-height:1.42;margin-top:clamp(18px,2vw,28px);max-width:44ch}
-.reach{margin-top:clamp(48px,7vw,104px);border-bottom:1px solid #ffe9e473}
-.reach div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 40px;align-items:center;padding:clamp(16px,2vw,26px) 0;border-top:1px solid #ffe9e473}
+.reach{margin-top:clamp(48px,7vw,104px);border-bottom:1px solid #3a2a2f}
+.reach div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 40px;align-items:center;padding:clamp(16px,2vw,26px) 0;border-top:1px solid #3a2a2f}
 .reach dt{display:flex;align-items:center;gap:14px;font-size:clamp(17px,1.6vw,21px);font-weight:600;color:inherit}.reach svg{width:clamp(26px,2.6vw,36px);height:auto;flex-shrink:0}.reach a{display:inline-block;padding:6px 0;font-size:clamp(19px,3vw,42px);line-height:1.2;letter-spacing:-.025em;font-weight:500;text-decoration-thickness:1px;text-underline-offset:.2em;overflow-wrap:anywhere}.reach a:hover{text-decoration-thickness:3px}
-@media(max-width:760px){.jump .in{flex-wrap:wrap;justify-content:space-between}.jump b{width:100%;font-size:14px;padding-top:8px;margin-bottom:-6px}.jump a{min-height:46px}.panel,.own,.port{scroll-margin-top:72px}.panel{min-height:0}.board span{font-size:7.4vw}.head,.foot{grid-template-columns:minmax(0,1fr)}.foot .place{order:0}.say{grid-template-columns:minmax(0,1fr)}.own h3{letter-spacing:-.04em}.asks{display:grid;justify-items:start}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.reach div{grid-template-columns:minmax(0,1fr)}.rows>li,.duo,.panel .in{grid-template-columns:minmax(0,1fr)}body{font-size:16px}}
+@media(max-width:760px){.menu a{display:grid}.facts div:last-child{grid-column:1/-1}.jump .in{flex-wrap:wrap;justify-content:space-between}.jump b{width:100%;font-size:14px;padding-top:8px;margin-bottom:-6px}.jump a{min-height:46px}.panel,.own,.port{scroll-margin-top:72px}.panel{min-height:0}.board span{font-size:7.4vw}.head,.foot{grid-template-columns:minmax(0,1fr)}.foot .place{order:0}.say{grid-template-columns:minmax(0,1fr)}.own h3{letter-spacing:-.04em}.asks{display:grid;justify-items:start}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.reach div{grid-template-columns:minmax(0,1fr)}.rows>li,.duo,.panel .in,.hello{grid-template-columns:minmax(0,1fr)}body{font-size:16px}}
 </style>
 </head>
 <body>
 <header class="band top" id="top">
-  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
-  <div><h1 class="name"><span>Jorge </span><span>Mendez-Benegassi</span></h1>
-  <p>I’m an engineer who loves AI and enjoys turning ideas into demos and prototypes that could be genuinely useful. That’s how my personal projects started. By day, I work as a data consultant.</p></div>
+  <div class="bar"><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div>
+  <canvas class="wave" id="wave" aria-hidden="true"></canvas>
+  <div class="hello"><h1>Jorge <span>Mendez-Benegassi</span></h1>
+  <p>I’m an engineer who loves AI and enjoys turning ideas into demos and prototypes that could be genuinely useful. That’s how my personal projects started. By day, I work as a data consultant.</p>
+  <div class="acts"><a class="pill" href="#projects">See my projects</a><a href="#experience">My experience</a></div></div>
   <dl class="facts">
     <div><dt>Based in</dt><dd>Chicago</dd></div>
     <div><dt>Currently at</dt><dd>SDG Group USA</dd></div>
@@ -118,7 +130,8 @@ footer p{font-size:clamp(19px,2.2vw,27px);line-height:1.42;margin-top:clamp(18px
 
 <main>
 <section id="projects">
-  <div class="band intro"><div class="in"><h2>Personal projects</h2><p>Three everyday problems, three products I’m building on my own time.</p></div></div>
+  <div class="band intro"><div class="in"><h2>Personal projects</h2><p>Three everyday problems, three products I’m building on my own time.</p>
+    <ul class="menu"><li><a href="#crewtrade"><b>CrewTrade</b><span>Trip swaps for airline pilots</span></a></li><li><a href="#everything-i-own"><b>Everything I Own</b><span>Remembers your belongings for you</span></a></li><li><a href="#portes"><b>Portes</b><span>Gets anything across Madrid</span></a></li></ul></div></div>
 
   <nav class="jump" aria-label="Personal projects"><div class="in"><b>Personal projects</b><a href="#crewtrade">CrewTrade</a><a href="#everything-i-own">Everything I Own</a><a href="#portes">Portes</a></div></nav>
 
@@ -212,6 +225,19 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 // Each visual plays a few steps when it scrolls into view, then rests.
 const play=(el,step,ms,times)=>{let t,n;if(calm)return;
   const io=new IntersectionObserver(([e])=>{clearInterval(t);n=0;if(e.isIntersecting)t=setInterval(()=>{step();if(++n>=times)clearInterval(t)},ms)},{threshold:.4});io.observe(el)};
+
+// Dotted wave: two slow edges with rows of dots between them, brighter where the light passes.
+{const cv=$('wave'),g=cv.getContext('2d'),R=34,L=9;let W,H,raf=0,last=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};
+const draw=ms=>{const t=ms/1000,step=W<700?5.5:7.5,k=W<700?1.5:1,lots=Array.from({length:L},()=>new Path2D);g.clearRect(0,0,W,H);
+  for(let x=step/2;x<W;x+=step){const u=x/W*6.3/k,top=H*(.13+.08*Math.sin(u*1.05+t*.32)+.03*Math.sin(u*2.1-t*.2)),bot=H*(.83+.1*Math.sin(u*1.25+2.2-t*.26)+.05*Math.sin(u*.6+t*.17));
+    for(let i=0;i<R;i++){const v=i/(R-1),q=v+.13*Math.sin(v*6.283+u*.9+t*.3)*Math.sin(v*3.1416),y=top+(bot-top)*q;
+      const l=.5+.5*Math.sin(u*1.1-v*4.2+t*.4)*Math.cos(u*.45+v*2.4-t*.22),a=Math.min(1,.13+1.05*Math.pow(l,1.45)),z=(.55+1.75*a*(.55+.45*v))*(W<700?.8:1);
+      const p=lots[Math.min(L-1,a*L|0)];p.moveTo(x+z,y);p.arc(x,y,z,0,6.2832)}}
+  g.fillStyle='#f0557a';lots.forEach((p,i)=>{g.globalAlpha=(i+1)/L;g.fill(p)})};
+const loop=ms=>{raf=requestAnimationFrame(loop);if(ms-last<32)return;last=ms;draw(ms+9000)};
+const still=()=>{size();draw(9000+last)};still();addEventListener('resize',still);
+if(!calm)new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting)raf=requestAnimationFrame(loop)}).observe(cv)}
 
 // Mark the project on screen in the sticky bar.
 const links=[...document.querySelectorAll('.jump a')];
