@@ -47,7 +47,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;tex
 .jump{display:block;margin:0;position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--line);padding-inline:max(5vw,18px)}
 .jump .in{display:flex;align-items:center;gap:0 clamp(14px,3vw,32px)}.jump b{margin-right:auto;font-weight:600}
 .jump a{min-height:52px;white-space:nowrap;border-block:3px solid transparent}.jump a[aria-current]{border-bottom-color:var(--blue);font-weight:600}
-.panel{scroll-margin-top:52px}.panel .kind{font-size:17px;font-weight:600;margin:0 0 14px}
+.panel{scroll-margin-top:52px}
 .panel{display:grid;align-items:center;min-height:min(86vh,780px)}
 .panel .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
 .panel h3{font-size:clamp(44px,6.4vw,80px);font-weight:500;line-height:1;letter-spacing:-.035em;text-wrap:balance}
@@ -60,11 +60,17 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;tex
 .board div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,.5vw,6px)}
 .board span{aspect-ratio:5/7;display:grid;place-items:center;border-radius:6px;background:linear-gradient(#2e3138 49.2%,#08090a 49.2% 50.8%,#24262c 50.8%);font:700 clamp(24px,3.7vw,46px)/1 "JetBrains Mono",ui-monospace,monospace}
 .board div:nth-child(2) span{color:#ffc21a}
-.own{background:#f4efe6;color:#26312a}.own .ask{background:#2f5a3c;color:#fff}.own .state{color:#2f5a3c}
-.things{display:grid}
-.things li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding:clamp(8px,1vw,13px) 0;border-bottom:1px solid #26312a40;font-size:clamp(25px,3.3vw,42px);line-height:1.15;letter-spacing:-.02em;font-weight:500;color:#26312a66;transition:color .5s,padding .5s}
-.things span{font-size:16px;letter-spacing:0;font-weight:600;opacity:0;transition:opacity .5s}
-.things .on{color:#2f5a3c;padding-left:14px}.things .on span{opacity:1}
+.own{background:#34573b;color:#f3f7ee;scroll-margin-top:52px}.own .in{max-width:1320px}
+.own h3{font-size:clamp(44px,11.6vw,176px);font-weight:500;line-height:.92;letter-spacing:-.05em;margin-left:-.05em}
+.say{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,6vw,96px);margin-top:clamp(28px,4vw,56px)}
+.say .big{font-size:clamp(21px,2.3vw,29px);line-height:1.3;font-weight:500;text-wrap:balance}
+.say .state{font-size:15px;font-weight:600;margin-top:16px}
+.asks{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:clamp(40px,6vw,88px)}
+.asks button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 18px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.asks button:hover{text-decoration-thickness:2px}.asks button[aria-pressed=true]{color:#ffd166;text-decoration-thickness:3px}
+.wall{display:flex;flex-wrap:wrap;gap:0 .42em;margin-top:18px;font-size:clamp(25px,4.1vw,60px);line-height:1.16;letter-spacing:-.03em;font-weight:500}
+.wall li{color:#f3f7ee59;transition:color .35s}.wall .on{color:#ffd166}
+.own .ask{background:#f3f7ee;color:#23402a;margin-top:clamp(28px,4vw,52px)}
 .port{background:#ffcf24;color:#17211f}.port .ask{background:#17211f;color:#ffcf24}
 .trip p{margin:0 0 20px;font-size:20px;font-weight:600}
 .trip strong{display:block;font-size:clamp(44px,6.6vw,84px);line-height:1.05;letter-spacing:-.04em;font-weight:600}
@@ -78,7 +84,7 @@ footer{background:var(--field);color:#fff}
 footer p{margin-top:14px;font-size:19px;max-width:54ch}
 .reach{display:flex;flex-wrap:wrap;gap:12px 56px;margin-top:28px}.reach dt{font-size:15px;color:#dbe4ff}.reach a{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(20px,2.4vw,26px);font-weight:500;text-decoration:underline;text-decoration-thickness:1px}
 .go{display:inline-flex;align-items:center;min-height:50px;margin-top:26px;padding:0 22px;border-radius:6px;background:#fff;color:#1d47c9;font-weight:600;text-decoration:none}.go:hover{text-decoration:underline}
-@media(max-width:760px){.jump b{display:none}.jump .in{justify-content:space-between}.panel{min-height:0}.board span{font-size:7.4vw}.trip strong{font-size:clamp(44px,12vw,84px)}.things li{font-size:clamp(25px,5vw,38px)}.rows>li,.duo,.panel .in{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}body{font-size:16px}}
+@media(max-width:760px){.jump .in{flex-wrap:wrap;justify-content:space-between}.jump b{width:100%;font-size:14px;padding-top:8px;margin-bottom:-6px}.jump a{min-height:46px}.panel,.own{scroll-margin-top:72px}.panel{min-height:0}.board span{font-size:7.4vw}.trip strong{font-size:clamp(44px,12vw,84px)}.say{grid-template-columns:minmax(0,1fr)}.own h3{letter-spacing:-.04em}.asks{display:grid;justify-items:start}.rows>li,.duo,.panel .in{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}body{font-size:16px}}
 </style>
 </head>
 <body>
@@ -101,7 +107,6 @@ footer p{margin-top:14px;font-size:19px;max-width:54ch}
 
   <article class="band panel crew" id="crewtrade"><div class="in">
     <div>
-      <p class="kind">Personal project 1 of 3</p>
       <h3>CrewTrade</h3>
       <p class="big">Airline pilots swap trips and vacations. Today, that means scrolling through group chats.</p>
       <p>CrewTrade does the searching for them. Pilots say what they have and what they’d like instead, and the app finds swaps that would be very hard to spot by hand. Privacy comes first: nobody’s identity is on display.</p>
@@ -111,21 +116,20 @@ footer p{margin-top:14px;font-size:19px;max-width:54ch}
     <div class="board" id="board" aria-hidden="true"></div>
   </div></article>
 
-  <article class="band panel own" id="everything-i-own"><div class="in">
-    <div>
-      <p class="kind">Personal project 2 of 3</p>
-      <h3>Everything I Own</h3>
+  <article class="band own" id="everything-i-own"><div class="in">
+    <h3>Everything I Own</h3>
+    <div class="say">
       <p class="big">Most people couldn’t list what they own, until they need to for insurance, a move or a repair.</p>
-      <p>Take a photo and AI recognizes the item and files it for you. Receipts, warranties and manuals stay with it, and you can simply ask when you need something. It’s a memory for your belongings, on the web and designed to go mobile.</p>
-      <p class="state">Working prototype</p>
-      <a class="ask" href="#contact">Ask me about Everything I Own</a>
+      <div><p>Take a photo and AI recognizes the item and files it for you. Receipts, warranties and manuals stay with it, and when you need something, you just ask.</p>
+      <p class="state">Working prototype</p></div>
     </div>
-    <ul class="things" id="things" aria-hidden="true"></ul>
+    <div class="asks" id="asks" role="group" aria-label="Example questions"></div>
+    <ul class="wall" id="wall" aria-label="Example belongings"></ul>
+    <a class="ask" href="#contact">Ask me about Everything I Own</a>
   </div></article>
 
   <article class="band panel port" id="portes"><div class="in">
     <div>
-      <p class="kind">Personal project 3 of 3</p>
       <h3>Portes</h3>
       <p class="big">One armchair is too small for a moving company and too big for a courier.</p>
       <p>Portes is a marketplace for exactly that gap. People in Madrid post what they need moved, and verified professional drivers offer to take it. The aim is to make moving one piece of furniture as easy as ordering a ride.</p>
@@ -200,9 +204,15 @@ const flip=()=>{b=(b+1)%boards.length;chars(b).forEach((w,y)=>w.forEach((c,x)=>{
   let k=3+x%3;setTimeout(function go(){el.textContent=k?AZ[Math.random()*26|0]:c;el.animate([{transform:'rotateX(-80deg)'},{transform:'none'}],{duration:110});if(k--)setTimeout(go,115)},x*55+y*160)}))};
 play($('board'),flip,3000,6);
 
-const things=[['Acoustic guitar','Living room'],['Espresso machine','Kitchen'],['Road bike','Garage'],['Film camera','Studio'],['Golf clubs','Car'],['Record player','Living room']];let o=0;
-$('things').innerHTML=things.map(([n,p],i)=>`<li class="${i?'':'on'}">${n}<span>${p}</span></li>`).join('');
-play($('things'),()=>{const l=$('things').children;l[o].className='';o=(o+1)%l.length;l[o].className='on'},1500,12);
+// Example belongings: k = kitchen, w = under warranty, c = camping
+const things={'Acoustic guitar':'c','Espresso machine':'kw','Road bike':'w','Cast iron pan':'kc','Film camera':'','Tent':'c','Dishwasher':'kw','Record player':'','Head torch':'c','Laptop':'w','Pasta maker':'k','Golf clubs':'','Sleeping bag':'c','Headphones':'w','Toaster':'k','Bookshelf':'','Gas stove':'c','Desk lamp':'','Blender':'kw','Skis':''};
+const asks=[['What’s in the kitchen?','k'],['What’s still under warranty?','w'],['What do I take camping?','c']];
+const names=Object.keys(things);
+$('wall').innerHTML=names.map((n,i)=>`<li>${n}${i<names.length-1?',':''}</li>`).join('');
+$('asks').innerHTML=asks.map(([q],i)=>`<button id="ask${i}">${q}</button>`).join('');
+const answer=i=>{asks.forEach((_,j)=>$('ask'+j).setAttribute('aria-pressed',String(i===j)));
+  [...$('wall').children].forEach((li,j)=>li.classList.toggle('on',things[names[j]].includes(asks[i][1])))};
+asks.forEach((_,i)=>$('ask'+i).onclick=()=>answer(i));answer(0);
 
 const trips=[['An armchair','Chamberí','Lavapiés'],['A bookcase','Malasaña','Retiro'],['A washing machine','Vallecas','Chueca']];let t=0;
 const road=document.querySelector('.road i');
