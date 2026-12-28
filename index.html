@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jorge Mendez-Benegassi</title>
+<meta name="claude:search" content="Personal portfolio and resume on a single page, in English. Introduces a senior data consultant, three personal projects in full-width animated panels, work experience, education and skills, with a LinkedIn contact link. Bold typographic design with one color per project.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Senior Data Consultant in Chicago. Experience, personal projects and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10141c);--ink:light-dark(#12161f,#eef1f6);--soft:light-dark(#525b69,#a7b0bf);--line:light-dark(#d5d9e0,#2c3442);--blue:light-dark(#1d47c9,#8fabff);--field:light-dark(#1d47c9,#1a3aa0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:500;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px)}h2{font-size:clamp(30px,3.6vw,40px)}
+h3{font-size:20px;line-height:1.3;font-weight:600}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.in{max-width:1120px;margin-inline:auto}
+.top{background:var(--field);color:#fff;padding-top:14px}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(12px,3vw,28px);margin-bottom:clamp(48px,9vw,120px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline}
+.top p{font-size:clamp(19px,2.2vw,23px);line-height:1.45;max-width:60ch;margin-top:24px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin-top:clamp(40px,6vw,72px);padding-top:20px;border-top:1px solid #ffffff73}
+.facts dt{font-size:15px;color:#dbe4ff}.facts dd{font-weight:600}
+.rows{margin-top:36px}
+.rows>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 40px;padding:28px 0;border-top:1px solid var(--ink)}
+.soft{color:var(--soft)}
+.intro{padding-bottom:clamp(32px,4vw,56px)}.intro p{font-size:clamp(19px,2.2vw,23px);color:var(--soft);margin-top:14px}
+.panel{display:grid;align-items:center;min-height:min(86vh,780px)}
+.panel .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
+.panel h3{font-size:clamp(44px,6.4vw,80px);font-weight:500;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.panel p{max-width:54ch;margin-top:18px}
+.panel .big{font-size:clamp(21px,2.3vw,27px);line-height:1.32;font-weight:500;margin-top:26px}
+.panel .state{font-size:15px;font-weight:600;margin-top:26px}
+.ask{display:inline-flex;align-items:center;min-height:50px;margin-top:14px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none}.ask:hover{text-decoration:underline}
+.crew{background:#101114;color:#f4f1e8}.crew .ask{background:#ffc21a;color:#101114}.crew .state{color:#ffc21a}
+.board{display:grid;gap:clamp(8px,1vw,14px);perspective:900px}
+.board div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,.5vw,6px)}
+.board span{aspect-ratio:5/7;display:grid;place-items:center;border-radius:6px;background:linear-gradient(#2e3138 49.2%,#08090a 49.2% 50.8%,#24262c 50.8%);font:700 clamp(24px,3.7vw,46px)/1 "JetBrains Mono",ui-monospace,monospace}
+.board div:nth-child(2) span{color:#ffc21a}
+.own{background:#f4efe6;color:#26312a}.own .ask{background:#2f5a3c;color:#fff}.own .state{color:#2f5a3c}
+.things{display:grid}
+.things li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding:clamp(8px,1vw,13px) 0;border-bottom:1px solid #26312a40;font-size:clamp(25px,3.3vw,42px);line-height:1.15;letter-spacing:-.02em;font-weight:500;color:#26312a66;transition:color .5s,padding .5s}
+.things span{font-size:16px;letter-spacing:0;font-weight:600;opacity:0;transition:opacity .5s}
+.things .on{color:#2f5a3c;padding-left:14px}.things .on span{opacity:1}
+.port{background:#ffcf24;color:#17211f}.port .ask{background:#17211f;color:#ffcf24}
+.trip p{margin:0 0 20px;font-size:20px;font-weight:600}
+.trip strong{display:block;font-size:clamp(44px,6.6vw,84px);line-height:1.05;letter-spacing:-.04em;font-weight:600}
+.trip strong:last-child{text-align:right}
+.road{height:6px;margin:30px 0;background:#17211f33;border-radius:3px}
+.road i{display:block;height:100%;width:100%;background:#17211f;border-radius:3px;transform-origin:left}
+.rows li li{padding:10px 0;border-top:1px solid var(--line)}.rows li li:first-child{border:0;padding-top:0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,72px);margin-top:clamp(32px,5vw,56px)}
+.list{margin-top:20px}.list li{padding:16px 0;border-top:1px solid var(--line)}
+footer{background:var(--field);color:#fff}
+footer p{margin-top:14px;font-size:19px;max-width:54ch}
+.go{display:inline-flex;align-items:center;min-height:50px;margin-top:26px;padding:0 22px;border-radius:6px;background:#fff;color:#1d47c9;font-weight:600;text-decoration:none}.go:hover{text-decoration:underline}
+@media(max-width:760px){.panel{min-height:0}.board span{font-size:7.4vw}.trip strong{font-size:clamp(44px,12vw,84px)}.things li{font-size:clamp(25px,5vw,38px)}.rows>li,.duo,.panel .in{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="band top" id="top"><div class="in">
+  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  <h1>Jorge Mendez-Benegassi</h1>
+  <p>I’m an engineer who loves AI and enjoys turning ideas into demos and prototypes that could be genuinely useful. That’s how my personal projects started. By day, I work as a data consultant.</p>
+  <dl class="facts">
+    <div><dt>Based in</dt><dd>Chicago</dd></div>
+    <div><dt>Currently at</dt><dd>SDG Group USA</dd></div>
+    <div><dt>Languages</dt><dd>English and Spanish</dd></div>
+  </dl>
+</div></header>
+
+<main>
+<section id="projects">
+  <div class="band intro"><div class="in"><h2>Personal projects</h2><p>Three everyday problems, three products I’m building on my own time.</p></div></div>
+
+  <article class="band panel crew"><div class="in">
+    <div>
+      <h3>CrewTrade</h3>
+      <p class="big">Airline pilots swap trips and vacations. Today, that means scrolling through group chats.</p>
+      <p>CrewTrade does the searching for them. Pilots say what they have and what they’d like instead, and the app finds swaps that would be very hard to spot by hand. Privacy comes first: nobody’s identity is on display.</p>
+      <p class="state">Demo in development</p>
+      <a class="ask" href="#contact">Ask me about CrewTrade</a>
+    </div>
+    <div class="board" id="board" aria-hidden="true"></div>
+  </div></article>
+
+  <article class="band panel own"><div class="in">
+    <div>
+      <h3>Everything I Own</h3>
+      <p class="big">Most people couldn’t list what they own, until they need to for insurance, a move or a repair.</p>
+      <p>Take a photo and AI recognizes the item and files it for you. Receipts, warranties and manuals stay with it, and you can simply ask when you need something. It’s a memory for your belongings, on the web and designed to go mobile.</p>
+      <p class="state">Working prototype</p>
+      <a class="ask" href="#contact">Ask me about Everything I Own</a>
+    </div>
+    <ul class="things" id="things" aria-hidden="true"></ul>
+  </div></article>
+
+  <article class="band panel port"><div class="in">
+    <div>
+      <h3>Portes</h3>
+      <p class="big">One armchair is too small for a moving company and too big for a courier.</p>
+      <p>Portes is a marketplace for exactly that gap. People in Madrid post what they need moved, and verified professional drivers offer to take it. The aim is to make moving one piece of furniture as easy as ordering a ride.</p>
+      <p class="state">In development</p>
+      <a class="ask" href="#contact">Ask me about Portes</a>
+    </div>
+    <div class="trip" id="trip" aria-hidden="true"><p id="what">An armchair</p><strong id="from">Chamberí</strong><div class="road"><i></i></div><strong id="to">Lavapiés</strong></div>
+  </div></article>
+</section>
+
+<section class="band" id="experience"><div class="in">
+  <h2>Experience</h2>
+  <ol class="rows">
+    <li><div><h3>SDG Group USA, Chicago</h3><p>Senior Data Consultant</p><p class="soft">September 2026 to present</p></div><ul>
+      <li>Architected and administered a new Snowflake account and warehouse strategy for a healthcare organization, bringing multiple source systems into one cloud data warehouse.</li>
+      <li>Built a metadata-driven ingestion framework with dlt, so new data sources can be onboarded in a standard, self-service way.</li>
+      <li>Implemented dbt on Snowflake for transformation, testing and data modeling.</li>
+      <li>Established CI/CD pipelines in Bitbucket and secured data ingestion through AWS PrivateLink.</li></ul></li>
+    <li><div><h3>SDG Group USA, Chicago</h3><p>Data Consultant</p><p class="soft">March 2024 to August 2026</p></div><ul>
+      <li>Built and deployed a generative AI “talk-to-your-data” agent on Snowflake Cortex Analyst for pharma clients, owning the Python pipelines, the semantic model and the React Native front end.</li>
+      <li>Delivered executive dashboards for a global pharmaceutical company, from raw ingestion to front end, with Snowflake, Matillion and Qlik Sense.</li>
+      <li>Led a centralized Power BI platform on a universal semantic model, enabling KPI governance and faster reporting across business units.</li>
+      <li>Ran an AI data readiness assessment across pharmaceutical datasets and delivered a roadmap for trustworthy AI use.</li></ul></li>
+    <li><div><h3>SDG Group USA, Chicago</h3><p>Data Analyst</p><p class="soft">September 2023 to February 2024</p></div><ul>
+      <li>Delivered end-to-end BI in Qlik Sense for a global pharmaceutical client.</li>
+      <li>Built and maintained data models, ELT processes and KPIs with Snowflake, Matillion, SQL, Jenkins and Bitbucket.</li></ul></li>
+    <li><div><h3>Mapfre, Madrid</h3><p>Telecommunications Engineer</p><p class="soft">November 2021 to May 2022</p></div><ul>
+      <li>Analyzed and routed contact center communication flows for a new platform deployment.</li>
+      <li>Automated reporting with Python, the Genesys Cloud API and MySQL.</li></ul></li>
+    <li><div><h3>NTT Data, Madrid</h3><p>Junior Solutions Assistant, internship</p><p class="soft">October 2020 to July 2021</p></div><ul>
+      <li>Implemented and debugged PL/SQL scripts for a leading Spanish telecom operator, improving KPI reporting accuracy and incident management.</li></ul></li>
+  </ol>
+  <div class="duo">
+    <div id="education"><h2>Education</h2><ul class="list">
+      <li><h3>M.Sc. in Computer Science, Data Analytics</h3><p>Illinois Institute of Technology, Chicago</p><p class="soft">August 2022 to May 2023</p></li>
+      <li><h3>M.Eng. in Telecommunications Engineering</h3><p>Technical University of Madrid (UPM)</p><p class="soft">September 2021 to May 2023</p></li>
+      <li><h3>B.Eng. in Telecommunication Technologies and Services</h3><p>Technical University of Madrid (UPM)</p><p class="soft">September 2016 to May 2021</p></li></ul></div>
+    <div><h2>Skills</h2><ul class="list">
+      <li><h3>Data and BI</h3><p>Snowflake, dlt, dbt, Matillion, Qlik Sense, Power BI</p></li>
+      <li><h3>AI</h3><p>Snowflake Cortex Analyst, semantic modeling, AI data readiness</p></li>
+      <li><h3>Programming</h3><p>Python, SQL, PL/SQL, JavaScript, React and React Native, R, Java, C++</p></li>
+      <li><h3>DevOps and cloud</h3><p>Git, Bitbucket, Jenkins, CI/CD, AWS PrivateLink</p></li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in">
+  <h2>Want to know more?</h2>
+  <p>Message me on LinkedIn, whether it’s about one of my projects or about data work.</p>
+  <a class="go" href="https://www.linkedin.com/in/jorge-mendez-benegassi-marquez">Contact me on LinkedIn</a>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Each visual plays a few steps when it scrolls into view, then rests.
+const play=(el,step,ms,times)=>{let t,n;if(calm)return;
+  const io=new IntersectionObserver(([e])=>{clearInterval(t);n=0;if(e.isIntersecting)t=setInterval(()=>{step();if(++n>=times)clearInterval(t)},ms)},{threshold:.4});io.observe(el)};
+
+const boards=[['BOSTON','TOKYO','MADRID'],['CHICAGO','LISBON','LIMA'],['ROME','NAIROBI','OSLO']],AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';let b=0;
+const chars=k=>boards[k].map(w=>[...w.padEnd(7)]);
+$('board').innerHTML=chars(0).map(w=>`<div>${w.map(c=>`<span>${c}</span>`).join('')}</div>`).join('');
+const cells=[...$('board').children].map(d=>[...d.children]);
+const flip=()=>{b=(b+1)%boards.length;chars(b).forEach((w,y)=>w.forEach((c,x)=>{const el=cells[y][x];if(el.textContent===c)return;
+  let k=3+x%3;setTimeout(function go(){el.textContent=k?AZ[Math.random()*26|0]:c;el.animate([{transform:'rotateX(-80deg)'},{transform:'none'}],{duration:110});if(k--)setTimeout(go,115)},x*55+y*160)}))};
+play($('board'),flip,3000,6);
+
+const things=[['Acoustic guitar','Living room'],['Espresso machine','Kitchen'],['Road bike','Garage'],['Film camera','Studio'],['Golf clubs','Car'],['Record player','Living room']];let o=0;
+$('things').innerHTML=things.map(([n,p],i)=>`<li class="${i?'':'on'}">${n}<span>${p}</span></li>`).join('');
+play($('things'),()=>{const l=$('things').children;l[o].className='';o=(o+1)%l.length;l[o].className='on'},1500,12);
+
+const trips=[['An armchair','Chamberí','Lavapiés'],['A bookcase','Malasaña','Retiro'],['A washing machine','Vallecas','Chueca']];let t=0;
+const road=document.querySelector('.road i');
+play($('trip'),()=>{t=(t+1)%trips.length;[$('what').textContent,$('from').textContent,$('to').textContent]=trips[t];
+  road.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:1900,easing:'cubic-bezier(.6,0,.2,1)'});$('to').animate([{opacity:.15},{opacity:.15,offset:.75},{opacity:1}],{duration:2100})},3200,6);
+}
+</script>
+</body>
+</html>
