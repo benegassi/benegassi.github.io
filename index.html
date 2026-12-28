@@ -44,6 +44,10 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;tex
 .rows>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 40px;padding:28px 0;border-top:1px solid var(--ink)}
 .soft{color:var(--soft)}
 .intro{padding-bottom:clamp(32px,4vw,56px)}.intro p{font-size:clamp(19px,2.2vw,23px);color:var(--soft);margin-top:14px}
+.jump{display:block;margin:0;position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--line);padding-inline:max(5vw,18px)}
+.jump .in{display:flex;align-items:center;gap:0 clamp(14px,3vw,32px)}.jump b{margin-right:auto;font-weight:600}
+.jump a{min-height:52px;white-space:nowrap;border-block:3px solid transparent}.jump a[aria-current]{border-bottom-color:var(--blue);font-weight:600}
+.panel{scroll-margin-top:52px}.panel .kind{font-size:17px;font-weight:600;margin:0 0 14px}
 .panel{display:grid;align-items:center;min-height:min(86vh,780px)}
 .panel .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
 .panel h3{font-size:clamp(44px,6.4vw,80px);font-weight:500;line-height:1;letter-spacing:-.035em;text-wrap:balance}
@@ -74,7 +78,7 @@ footer{background:var(--field);color:#fff}
 footer p{margin-top:14px;font-size:19px;max-width:54ch}
 .reach{display:flex;flex-wrap:wrap;gap:12px 56px;margin-top:28px}.reach dt{font-size:15px;color:#dbe4ff}.reach a{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(20px,2.4vw,26px);font-weight:500;text-decoration:underline;text-decoration-thickness:1px}
 .go{display:inline-flex;align-items:center;min-height:50px;margin-top:26px;padding:0 22px;border-radius:6px;background:#fff;color:#1d47c9;font-weight:600;text-decoration:none}.go:hover{text-decoration:underline}
-@media(max-width:760px){.panel{min-height:0}.board span{font-size:7.4vw}.trip strong{font-size:clamp(44px,12vw,84px)}.things li{font-size:clamp(25px,5vw,38px)}.rows>li,.duo,.panel .in{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}body{font-size:16px}}
+@media(max-width:760px){.jump b{display:none}.jump .in{justify-content:space-between}.panel{min-height:0}.board span{font-size:7.4vw}.trip strong{font-size:clamp(44px,12vw,84px)}.things li{font-size:clamp(25px,5vw,38px)}.rows>li,.duo,.panel .in{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}body{font-size:16px}}
 </style>
 </head>
 <body>
@@ -93,8 +97,11 @@ footer p{margin-top:14px;font-size:19px;max-width:54ch}
 <section id="projects">
   <div class="band intro"><div class="in"><h2>Personal projects</h2><p>Three everyday problems, three products I’m building on my own time.</p></div></div>
 
-  <article class="band panel crew"><div class="in">
+  <nav class="jump" aria-label="Personal projects"><div class="in"><b>Personal projects</b><a href="#crewtrade">CrewTrade</a><a href="#everything-i-own">Everything I Own</a><a href="#portes">Portes</a></div></nav>
+
+  <article class="band panel crew" id="crewtrade"><div class="in">
     <div>
+      <p class="kind">Personal project 1 of 3</p>
       <h3>CrewTrade</h3>
       <p class="big">Airline pilots swap trips and vacations. Today, that means scrolling through group chats.</p>
       <p>CrewTrade does the searching for them. Pilots say what they have and what they’d like instead, and the app finds swaps that would be very hard to spot by hand. Privacy comes first: nobody’s identity is on display.</p>
@@ -104,8 +111,9 @@ footer p{margin-top:14px;font-size:19px;max-width:54ch}
     <div class="board" id="board" aria-hidden="true"></div>
   </div></article>
 
-  <article class="band panel own"><div class="in">
+  <article class="band panel own" id="everything-i-own"><div class="in">
     <div>
+      <p class="kind">Personal project 2 of 3</p>
       <h3>Everything I Own</h3>
       <p class="big">Most people couldn’t list what they own, until they need to for insurance, a move or a repair.</p>
       <p>Take a photo and AI recognizes the item and files it for you. Receipts, warranties and manuals stay with it, and you can simply ask when you need something. It’s a memory for your belongings, on the web and designed to go mobile.</p>
@@ -115,8 +123,9 @@ footer p{margin-top:14px;font-size:19px;max-width:54ch}
     <ul class="things" id="things" aria-hidden="true"></ul>
   </div></article>
 
-  <article class="band panel port"><div class="in">
+  <article class="band panel port" id="portes"><div class="in">
     <div>
+      <p class="kind">Personal project 3 of 3</p>
       <h3>Portes</h3>
       <p class="big">One armchair is too small for a moving company and too big for a courier.</p>
       <p>Portes is a marketplace for exactly that gap. People in Madrid post what they need moved, and verified professional drivers offer to take it. The aim is to make moving one piece of furniture as easy as ordering a ride.</p>
@@ -177,6 +186,11 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:r
 // Each visual plays a few steps when it scrolls into view, then rests.
 const play=(el,step,ms,times)=>{let t,n;if(calm)return;
   const io=new IntersectionObserver(([e])=>{clearInterval(t);n=0;if(e.isIntersecting)t=setInterval(()=>{step();if(++n>=times)clearInterval(t)},ms)},{threshold:.4});io.observe(el)};
+
+// Mark the project on screen in the sticky bar.
+const links=[...document.querySelectorAll('.jump a')];
+const mark=()=>{let on=null;links.forEach(a=>{const q=document.querySelector(a.getAttribute('href')).getBoundingClientRect();if(q.top<=innerHeight*.4&&q.bottom>innerHeight*.4)on=a});links.forEach(a=>a===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
 
 const boards=[['BOSTON','TOKYO','MADRID'],['CHICAGO','LISBON','LIMA'],['ROME','NAIROBI','OSLO']],AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';let b=0;
 const chars=k=>boards[k].map(w=>[...w.padEnd(7)]);
